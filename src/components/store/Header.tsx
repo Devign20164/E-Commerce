@@ -5,12 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import CartDrawer from "./CartDrawer";
 
 const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { totalItems } = useCart();
+  const { user } = useAuth();
 
   const navLinks = [
     { name: "Products", href: "/products" },
@@ -48,7 +50,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <span className="text-2xl md:text-3xl font-serif font-bold text-gradient-gold">
-              PARFUM
+              AROMA
             </span>
           </Link>
 
@@ -95,12 +97,20 @@ const Header = () => {
               )}
             </div>
 
-            {/* Admin Link */}
-            <Link to="/admin">
-              <Button variant="ghost" size="icon">
-                <User className="h-5 w-5" />
-              </Button>
-            </Link>
+            {/* User Profile / Login */}
+            {user ? (
+              <Link to={user.role === 'admin' ? "/admin" : "/profile"}>
+                <Button variant="ghost" size="icon">
+                  <User className="h-5 w-5" />
+                </Button>
+              </Link>
+            ) : (
+              <Link to="/login">
+                <Button variant="ghost" size="sm" className="font-medium">
+                  Login
+                </Button>
+              </Link>
+            )}
 
             {/* Cart */}
             <Button

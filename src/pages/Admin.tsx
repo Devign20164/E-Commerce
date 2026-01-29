@@ -3,6 +3,7 @@ import { LayoutDashboard, Package, FolderTree, BarChart3, Settings, Menu, LogOut
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 import AdminDashboard from "@/components/admin/AdminDashboard";
 import AdminProducts from "@/components/admin/AdminProducts";
 import AdminCategories from "@/components/admin/AdminCategories";
@@ -10,6 +11,7 @@ import AdminAnalytics from "@/components/admin/AdminAnalytics";
 
 const AdminLayout = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
+  const { logout } = useAuth();
 
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -36,7 +38,7 @@ const AdminLayout = () => {
       <div className="p-6 border-b border-sidebar-border">
         <Link to="/">
           <span className="text-xl font-serif font-bold text-gradient-gold">
-            PARFUM
+            AROMA
           </span>
           <span className="text-xs text-muted-foreground block mt-1">Admin Panel</span>
         </Link>
@@ -61,11 +63,19 @@ const AdminLayout = () => {
 
       <div className="p-4 border-t border-sidebar-border">
         <Link to="/">
-          <Button variant="ghost" className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground">
-            <LogOut className="h-5 w-5" />
+          <Button variant="ghost" className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground mb-2">
+            <Settings className="h-5 w-5" />
             Back to Store
           </Button>
         </Link>
+        <Button 
+          variant="ghost" 
+          className="w-full justify-start gap-3 text-destructive hover:text-destructive hover:bg-destructive/10"
+          onClick={logout}
+        >
+          <LogOut className="h-5 w-5" />
+          Sign Out
+        </Button>
       </div>
     </nav>
   );
@@ -90,7 +100,7 @@ const AdminLayout = () => {
               <NavContent />
             </SheetContent>
           </Sheet>
-          <span className="font-serif font-bold text-gradient-gold">PARFUM Admin</span>
+          <span className="font-serif font-bold text-gradient-gold">AROMA Admin</span>
           <div className="w-10" />
         </div>
       </div>

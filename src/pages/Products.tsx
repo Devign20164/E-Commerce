@@ -14,7 +14,8 @@ const Products = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedScents, setSelectedScents] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, 500]);
+  const [priceRange, setPriceRange] = useState([500]);
+  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -26,12 +27,13 @@ const Products = () => {
       const matchScent =
         selectedScents.length === 0 ||
         product.scent.some((s) => selectedScents.includes(s));
-      const matchPrice =
-        product.price >= priceRange[0] && product.price <= priceRange[1];
+      const matchPrice = product.price <= priceRange[0];
+      const matchSize =
+        selectedSizes.length === 0 || selectedSizes.includes(product.size);
 
-      return matchCategory && matchBrand && matchScent && matchPrice;
+      return matchCategory && matchBrand && matchScent && matchPrice && matchSize;
     });
-  }, [selectedCategories, selectedBrands, selectedScents, priceRange]);
+  }, [selectedCategories, selectedBrands, selectedScents, priceRange, selectedSizes]);
 
   const toggleFilter = (
     value: string,
@@ -49,15 +51,16 @@ const Products = () => {
     setSelectedCategories([]);
     setSelectedBrands([]);
     setSelectedScents([]);
-    setPriceRange([0, 500]);
+    setSelectedSizes([]);
+    setPriceRange([500]);
   };
 
   const hasActiveFilters =
     selectedCategories.length > 0 ||
     selectedBrands.length > 0 ||
     selectedScents.length > 0 ||
-    priceRange[0] > 0 ||
-    priceRange[1] < 500;
+    selectedSizes.length > 0 ||
+    priceRange[0] < 500;
 
   const FilterContent = () => (
     <div className="space-y-6">
@@ -73,14 +76,14 @@ const Products = () => {
           className="mb-2"
         />
         <div className="flex justify-between text-sm text-muted-foreground">
+          <span>0</span>
           <span>${priceRange[0]}</span>
-          <span>${priceRange[1]}</span>
         </div>
       </div>
 
       {/* Categories */}
       <div>
-        <h4 className="font-medium mb-3">Categories</h4>
+        <h4 className="font-medium mb-3">Type of Cologne</h4>
         <div className="space-y-2">
           {categories.map((category) => (
             <label
@@ -112,6 +115,24 @@ const Products = () => {
                 }
               />
               <span className="text-sm">{brand}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      {/* Size */}
+      <div>
+        <h4 className="font-medium mb-3">ML</h4>
+        <div className="space-y-2">
+          {["50ml", "75ml", "100ml", "150ml"].map((size) => (
+            <label key={size} className="flex items-center gap-2 cursor-pointer">
+              <Checkbox
+                checked={selectedSizes.includes(size)}
+                onCheckedChange={() =>
+                  toggleFilter(size, selectedSizes, setSelectedSizes)
+                }
+              />
+              <span className="text-sm">{size}</span>
             </label>
           ))}
         </div>

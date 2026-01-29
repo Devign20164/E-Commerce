@@ -14,6 +14,24 @@ export interface Product {
   inStock: boolean;
   isFeatured?: boolean;
   isTopSelling?: boolean;
+  reviewItems?: Review[];
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: 'admin' | 'consumer';
+  address?: string;
+  phone?: string;
+}
+
+export interface Review {
+  id: string;
+  author: string;
+  rating: number;
+  date: string;
+  comment: string;
 }
 
 export interface Category {

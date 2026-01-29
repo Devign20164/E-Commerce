@@ -9,7 +9,7 @@ const Footer = () => {
           <div className="md:col-span-1">
             <Link to="/" className="inline-block">
               <span className="text-2xl font-serif font-bold text-gradient-gold">
-                PARFUM
+                AROMA
               </span>
             </Link>
             <p className="text-muted-foreground mt-4 text-sm">
@@ -96,7 +96,7 @@ const Footer = () => {
 
         <div className="border-t border-border mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2025 PARFUM. All rights reserved.
+            © 2025 AROMA. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">

@@ -16,7 +16,7 @@ const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "Welcome to PARFUM! How can I assist you today?",
+      text: "Welcome to AROMA! How can I assist you today?",
       isBot: true,
       timestamp: new Date(),
     },

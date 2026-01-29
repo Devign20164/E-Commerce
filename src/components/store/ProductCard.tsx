@@ -1,4 +1,5 @@
-import { Star, ShoppingBag } from "lucide-react";
+import { Star, ShoppingBag, Eye } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Product } from "@/types/store";
@@ -11,6 +12,7 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const { addToCart } = useCart();
+  const navigate = useNavigate();
 
   const handleAddToCart = () => {
     addToCart(product);
@@ -46,13 +48,22 @@ const ProductCard = ({ product }: ProductCardProps) => {
         </div>
 
         {/* Quick Add */}
-        <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+        {/* Quick Add & View */}
+        <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 flex flex-col gap-2">
           <Button
             onClick={handleAddToCart}
             className="w-full bg-gradient-gold text-primary-foreground font-semibold hover:opacity-90"
           >
             <ShoppingBag className="h-4 w-4 mr-2" />
             Add to Cart
+          </Button>
+          <Button
+            onClick={() => navigate(`/products/${product.id}`)}
+            variant="secondary"
+            className="w-full font-semibold"
+          >
+            <Eye className="h-4 w-4 mr-2" />
+            View Details
           </Button>
         </div>
       </div>

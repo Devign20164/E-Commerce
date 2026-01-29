@@ -17,6 +17,22 @@ export const products: Product[] = [
     inStock: true,
     isFeatured: true,
     isTopSelling: true,
+    reviewItems: [
+      {
+        id: "r1",
+        author: "James W.",
+        rating: 5,
+        date: "2024-01-15",
+        comment: "Absolutely stunning fragrance. Lasts all day and I get so many compliments.",
+      },
+      {
+        id: "r2",
+        author: "Michael R.",
+        rating: 4,
+        date: "2024-01-10",
+        comment: "Great scent, specialized for evening wear. A bit strong for the office.",
+      },
+    ],
   },
   {
     id: "2",
@@ -33,6 +49,15 @@ export const products: Product[] = [
     inStock: true,
     isFeatured: true,
     isTopSelling: true,
+    reviewItems: [
+      {
+        id: "r3",
+        author: "Sarah L.",
+        rating: 5,
+        date: "2024-01-20",
+        comment: "The most luxurious oud I've ever smelled. Worth every penny.",
+      },
+    ],
   },
   {
     id: "3",
@@ -48,6 +73,22 @@ export const products: Product[] = [
     reviews: 456,
     inStock: true,
     isTopSelling: true,
+    reviewItems: [
+      {
+        id: "r4",
+        author: "David K.",
+        rating: 4,
+        date: "2024-01-18",
+        comment: "Very fresh and clean. Perfect for summer days.",
+      },
+      {
+        id: "r5",
+        author: "Emma S.",
+        rating: 5,
+        date: "2024-01-05",
+        comment: "My go-to daily fragrance. Light and not overpowering.",
+      },
+    ],
   },
   {
     id: "4",
@@ -63,6 +104,15 @@ export const products: Product[] = [
     reviews: 289,
     inStock: true,
     isFeatured: true,
+    reviewItems: [
+      {
+        id: "r6",
+        author: "Olivia P.",
+        rating: 5,
+        date: "2024-01-22",
+        comment: "A beautiful, romantic scent. The rose notes are incredibly realistic.",
+      },
+    ],
   },
   {
     id: "5",
@@ -77,6 +127,15 @@ export const products: Product[] = [
     rating: 4.3,
     reviews: 523,
     inStock: true,
+    reviewItems: [
+      {
+        id: "r7",
+        author: "Chris M.",
+        rating: 4,
+        date: "2024-01-12",
+        comment: "Reminds me of the beach. Very refreshing.",
+      },
+    ],
   },
   {
     id: "6",
@@ -93,6 +152,22 @@ export const products: Product[] = [
     inStock: true,
     isFeatured: true,
     isTopSelling: true,
+    reviewItems: [
+      {
+        id: "r8",
+        author: "Robert B.",
+        rating: 5,
+        date: "2024-01-25",
+        comment: "Masculine and sophisticated. The leather note is prominent and rich.",
+      },
+      {
+        id: "r9",
+        author: "Thomas H.",
+        rating: 5,
+        date: "2024-01-15",
+        comment: "A classic gentleman's scent. Excellent longevity.",
+      },
+    ],
   },
   {
     id: "7",
@@ -107,6 +182,15 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 267,
     inStock: true,
+    reviewItems: [
+      {
+        id: "r10",
+        author: "Jessica T.",
+        rating: 5,
+        date: "2024-01-28",
+        comment: "Mysterious and sexy. Perfect for date nights.",
+      },
+    ],
   },
   {
     id: "8",
@@ -123,6 +207,15 @@ export const products: Product[] = [
     reviews: 342,
     inStock: true,
     isTopSelling: true,
+    reviewItems: [
+      {
+        id: "r11",
+        author: "Andrew W.",
+        rating: 5,
+        date: "2024-01-20",
+        comment: "Smooth, creamy sandalwood. Very calming and pleasant.",
+      },
+    ],
   },
 ];
 
